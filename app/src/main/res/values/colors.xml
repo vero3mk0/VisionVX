@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vx_black">#FF0A0A0B</color>
+    <color name="vx_charcoal">#FF16181B</color>
+    <color name="vx_charcoal_light">#FF23262B</color>
+    <color name="vx_neon">#FF39FF14</color>
+    <color name="vx_neon_dim">#FF1F8A0B</color>
+    <color name="ic_launcher_background">#FF0A0A0B</color>
+</resources>
