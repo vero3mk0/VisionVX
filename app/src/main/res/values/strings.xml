@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VISION VX</string>
+
+    <!-- Onboarding -->
+    <string name="onb_tagline">Premium PUBG Mobile companion</string>
+    <string name="onb_choose_language">Choose your language</string>
+    <string name="onb_features_title">What VISION VX does</string>
+    <string name="onb_features_body">Device profile, sensitivity starting points, graphics guidance, performance overview, an optional floating overlay, a crosshair preview studio, and a sound-direction training mode.</string>
+    <string name="onb_permissions_title">Permissions, explained</string>
+    <string name="onb_permissions_body">Notifications (optional): lets VISION VX show its overlay status and gaming-mode reminders.\n\nDisplay over other apps (optional): needed only if you turn on the floating overlay. You can grant it later from the Gaming Overlay screen.\n\nVISION VX does not use your microphone, does not read game audio, does not access storage, and does not change PUBG Mobile files.</string>
+    <string name="onb_detect_button">Read my device</string>
+    <string name="onb_continue">Continue</string>
+    <string name="onb_get_started">Get started</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_sensitivity">Sensitivity</string>
+    <string name="nav_graphics">Graphics</string>
+    <string name="nav_performance">Performance</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_title">VISION VX</string>
+    <string name="home_subtitle">Your PUBG Mobile companion</string>
+    <string name="home_device_card">Your device</string>
+    <string name="home_feature_device">Device info</string>
+    <string name="home_feature_sound">Sound radar</string>
+    <string name="home_feature_ipad">iPad view</string>
+    <string name="home_feature_overlay">Gaming overlay</string>
+    <string name="home_feature_crosshair">Crosshair studio</string>
+    <string name="home_feature_voice">Voice &amp; alerts</string>
+
+    <!-- Device -->
+    <string name="device_title">Device information</string>
+    <string name="device_manufacturer_model">Manufacturer &amp; model</string>
+    <string name="device_android">Android version</string>
+    <string name="device_ram">RAM</string>
+    <string name="device_cpu">Processor</string>
+    <string name="device_display">Display</string>
+    <string name="device_refresh">Refresh rate</string>
+    <string name="device_sensors">Sensors</string>
+    <string name="device_battery">Battery</string>
+    <string name="device_temperature">Battery temperature</string>
+    <string name="device_unavailable">Not available on this device</string>
+    <string name="device_tier">Device tier</string>
+    <string name="device_profile_title">Your device profile</string>
+
+    <!-- Tiers -->
+    <string name="tier_high">High-end</string>
+    <string name="tier_mid">Mid-range</string>
+    <string name="tier_entry">Entry-level</string>
+
+    <!-- Sensitivity -->
+    <string name="sens_title">Smart Sensitivity</string>
+    <string name="sens_disclaimer">These are starting points based on your device, not guaranteed perfect settings. Test in a training map and adjust to your hands and screen.</string>
+    <string name="sens_style_balanced">Balanced</string>
+    <string name="sens_style_aggressive">Aggressive</string>
+    <string name="sens_style_precision">Precision</string>
+    <string name="sens_camera">Camera</string>
+    <string name="sens_ads">ADS</string>
+    <string name="sens_gyro">Gyroscope</string>
+    <string name="sens_red_dot">Red Dot / Holographic</string>
+    <string name="sens_2x">2x Scope</string>
+    <string name="sens_3x">3x Scope</string>
+    <string name="sens_4x">4x Scope</string>
+    <string name="sens_6x">6x Scope</string>
+    <string name="sens_8x">8x Scope</string>
+    <string name="sens_profile_name">Profile name</string>
+    <string name="sens_save">Save profile</string>
+    <string name="sens_saved_profiles">Saved profiles</string>
+    <string name="sens_restore">Restore previous</string>
+    <string name="sens_delete">Delete</string>
+    <string name="sens_no_history">No earlier version saved yet</string>
+    <string name="sens_copy_hint">Copy these values into PUBG Mobile\'s sensitivity menu by hand. VISION VX does not change the game.</string>
+    <string name="sens_reset">Reset to recommendation</string>
+
+    <!-- Graphics -->
+    <string name="gfx_title">Graphics &amp; FPS</string>
+    <string name="gfx_disclaimer">Choose the highest option your game lists as supported for your device. VISION VX never unlocks options the game does not offer.</string>
+    <string name="gfx_recommended">Recommended for your device</string>
+    <string name="gfx_battery_tip">Battery saving: lower graphics and FPS first, then reduce brightness and close background apps.</string>
+    <string name="gfx_smooth_tip">Smoother gameplay: keep the device cool and avoid heavy downloads running in the background.</string>
+    <string name="gfx_warning_entry">Entry-level device: start with the lowest graphics preset and the lowest supported FPS.</string>
+
+    <!-- iPad view -->
+    <string name="ipad_title">iPad View</string>
+    <string name="ipad_body">iPad view is a wide-screen preview only. PUBG Mobile does not offer a true iPad perspective on phones, and VISION VX cannot add one. Use the display settings your game already provides.</string>
+    <string name="ipad_ratio">Supported aspect ratio guidance: use the widest landscape ratio your phone offers. Ratios differ by device.</string>
+
+    <!-- Performance -->
+    <string name="perf_title">Performance Center</string>
+    <string name="perf_ram">Available RAM</string>
+    <string name="perf_battery">Battery level</string>
+    <string name="perf_temp">Battery temperature</string>
+    <string name="perf_tips_title">Recommendations</string>
+    <string name="perf_tip_background">Close apps you are not using from the recent apps screen. Android manages background memory itself, so results vary.</string>
+    <string name="perf_tip_heat">If the phone feels hot, take a short break and lower graphics settings.</string>
+    <string name="perf_optimize">One-tap optimization guide</string>
+    <string name="perf_optimize_confirm">VISION VX will only open Android settings screens for you. It will not stop apps or change system settings itself. Continue?</string>
+    <string name="perf_no_promise">Performance changes depend on the device and the session. VISION VX does not promise measurable gains.</string>
+    <string name="perf_open_settings">Open app settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+
+    <!-- Overlay -->
+    <string name="overlay_title">Gaming overlay</string>
+    <string name="overlay_experimental">Experimental</string>
+    <string name="overlay_permission_body">The floating overlay needs permission to display over other apps. VISION VX uses it only to show its button and panels when you turn it on.</string>
+    <string name="overlay_grant">Grant overlay permission</string>
+    <string name="overlay_enable">Show floating button</string>
+    <string name="overlay_size">Button size</string>
+    <string name="overlay_opacity">Transparency</string>
+    <string name="overlay_pubg_note">Overlays can be blocked or hidden by Android or by the game while PUBG Mobile runs. If the floating button does not appear in the game, use the in-app panels instead.</string>
+    <string name="overlay_panel_sensitivity">Sensitivity</string>
+    <string name="overlay_panel_device">Device</string>
+    <string name="overlay_panel_perf">Performance</string>
+    <string name="overlay_panel_temp">Temperature</string>
+    <string name="overlay_panel_crosshair">Crosshair</string>
+    <string name="overlay_panel_sound">Sound</string>
+    <string name="overlay_open_app">Open in app</string>
+
+    <!-- Crosshair -->
+    <string name="xh_title">Crosshair studio</string>
+    <string name="xh_disclaimer">A visual guide drawn on your screen only. It does not aim, detect targets, or change how the game plays.</string>
+    <string name="xh_dot">Dot</string>
+    <string name="xh_circle">Circle</string>
+    <string name="xh_plus">Plus</string>
+    <string name="xh_x">X</string>
+    <string name="xh_color">Color</string>
+    <string name="xh_size">Size</string>
+    <string name="xh_opacity">Opacity</string>
+    <string name="xh_preview">Preview</string>
+    <string name="xh_enable_overlay">Show on screen</string>
+    <string name="xh_overlay_note">Requires the display-over-apps permission. Shown only where Android allows it.</string>
+
+    <!-- Sound radar -->
+    <string name="snd_title">Sound radar</string>
+    <string name="snd_experimental">Experimental — training mode</string>
+    <string name="snd_disclaimer">VISION VX does not listen to the microphone or game audio, and cannot detect enemy positions. This screen plays simulated direction cues so you can practise recognising left, right, front, and rear. Simulated cues are never real detected events.</string>
+    <string name="snd_headphones">Use stereo headphones for left and right cues to be clear.</string>
+    <string name="snd_start_demo">Start demo round</string>
+    <string name="snd_guess_left">Left</string>
+    <string name="snd_guess_right">Right</string>
+    <string name="snd_guess_front">Front</string>
+    <string name="snd_guess_rear">Rear</string>
+    <string name="snd_score">Score: %1$d / %2$d</string>
+    <string name="snd_silent">Silent mode</string>
+    <string name="snd_volume">Alert volume</string>
+    <string name="snd_voice">Voice cues</string>
+    <string name="snd_tone_style">Alert tone</string>
+    <string name="snd_tone_soft">Soft</string>
+    <string name="snd_tone_sharp">Sharp</string>
+
+    <!-- Voice &amp; notifications -->
+    <string name="voice_title">Voice &amp; notifications</string>
+    <string name="voice_language">Announcement language</string>
+    <string name="voice_dnd">Do Not Disturb gaming mode</string>
+    <string name="voice_dnd_body">Mutes VISION VX reminders and voice cues while you play. Only sounds you turn on here are used.</string>
+    <string name="voice_notifications">Notifications</string>
+    <string name="voice_test">Test announcement</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_black">Black</string>
+    <string name="settings_theme_charcoal">Charcoal</string>
+    <string name="settings_overlay">Overlay controls</string>
+    <string name="settings_notifications">Notification controls</string>
+    <string name="settings_profiles">Saved sensitivity profiles</string>
+    <string name="settings_backup">Export settings</string>
+    <string name="settings_restore">Import settings</string>
+    <string name="settings_restore_hint">Paste a VISION VX backup below, then tap import.</string>
+    <string name="settings_restore_done">Settings restored.</string>
+    <string name="settings_restore_failed">That backup could not be read.</string>
+    <string name="settings_reset">Reset VISION VX preferences</string>
+    <string name="settings_reset_confirm">This clears VISION VX preferences and saved profiles on this device. Continue?</string>
+    <string name="settings_copied">Backup copied to clipboard.</string>
+
+    <!-- Additional screen strings -->
+    <string name="nav_back">Back</string>
+    <string name="state_on">On</string>
+    <string name="state_off">Off</string>
+    <string name="state_yes">Yes</string>
+    <string name="state_no">No</string>
+    <string name="device_reread">Read again</string>
+    <string name="device_profile_hint">VISION VX uses your screen size and play style for starting values. This screen needs no special permission.</string>
+    <string name="home_disclaimer">VISION VX is an independent companion. It does not change PUBG Mobile, bypass anti-cheat, or automate gameplay.</string>
+    <string name="onb_allow_notifications">Allow notifications (optional)</string>
+    <string name="sens_style_title">Play style</string>
+    <string name="sens_values_title">Values (0 to 100)</string>
+    <string name="sens_copy">Copy values</string>
+    <string name="sens_copied">Values copied to clipboard.</string>
+    <string name="sens_save_title">Save a profile</string>
+    <string name="sens_saved_ok">Profile saved.</string>
+    <string name="sens_update">Update profile</string>
+    <string name="sens_load">Load</string>
+    <string name="sens_restored">Previous version restored.</string>
+    <string name="sens_empty">No saved profiles yet.</string>
+    <string name="gfx_compat_warning">Some options may not appear on every device. VISION VX cannot add options the game does not show.</string>
+    <string name="gfx_preset_high">Start high: your device can usually handle a higher preset. Watch the temperature.</string>
+    <string name="gfx_preset_mid">Start balanced: use a middle preset and move up only if the phone stays cool.</string>
+    <string name="gfx_preset_entry">Start low: choose the lowest preset that still looks clear to you.</string>
+    <string name="gfx_fps_title">Supported FPS</string>
+    <string name="gfx_fps_note">Choose the highest FPS your game shows as available for your device. Options vary by device and game version.</string>
+    <string name="gfx_battery_title">Battery saving</string>
+    <string name="gfx_smooth_title">Smoother gameplay</string>
+    <string name="ipad_preview_title">Preview</string>
+    <string name="ipad_preview_wide">Wide-screen preview</string>
+    <string name="ipad_preview_phone">Phone</string>
+    <string name="ipad_compat">Compatibility: VISION VX cannot check the display options your game offers. Check the game\'s own settings.</string>
+    <string name="ipad_steps_title">Where to look in the game</string>
+    <string name="ipad_instructions">Open PUBG Mobile\'s settings and review the display and resolution options it lists for your device.</string>
+    <string name="perf_low_memory">Android reports low memory right now. Closing unused apps may help.</string>
+    <string name="perf_guide_title">Safe Android steps</string>
+    <string name="perf_step_battery">Battery optimization list: review which apps are restricted.</string>
+    <string name="perf_step_app">App info: check an app\'s battery and storage use before changing anything.</string>
+    <string name="perf_step_saver">Battery saver: turn it on to reduce background activity.</string>
+    <string name="overlay_granted">Permission granted</string>
+    <string name="overlay_not_granted">Permission not granted yet</string>
+    <string name="overlay_blocked">The overlay could not start. Check the display-over-apps permission.</string>
+    <string name="overlay_side_left">Left side</string>
+    <string name="overlay_side_right">Right side</string>
+    <string name="overlay_position">Button position</string>
+    <string name="overlay_height">Vertical position</string>
+    <string name="overlay_panel_hint">The panel slides out from the %1$s.</string>
+    <string name="xh_shape">Shape</string>
+    <string name="snd_demo_title">Training round</string>
+    <string name="snd_demo_prompt">Listen to the cue, then choose the direction you think it came from.</string>
+    <string name="snd_replay">Replay cue</string>
+    <string name="snd_correct">Correct!</string>
+    <string name="snd_answer_was">Not quite. It was: %1$s.</string>
+    <string name="snd_sim_badge">SIMULATED</string>
+    <string name="snd_spoken_prefix">Simulated cue:</string>
+    <string name="snd_settings_title">Cue settings</string>
+    <string name="snd_tone_note">In this training mode, rear cues use a lower tone. This is a training convention, not how the game sounds.</string>
+    <string name="snd_dnd_active">Do Not Disturb is on, so cues are muted.</string>
+    <string name="voice_intro">Voice announcements and reminders only use sounds you turn on here.</string>
+    <string name="voice_lang_en">English</string>
+    <string name="voice_lang_ar">Arabic</string>
+    <string name="voice_dnd_blocked">Do Not Disturb is on, so the test is muted.</string>
+    <string name="voice_silent_blocked">Silent mode is on, so the test is muted.</string>
+    <string name="voice_cues_off">Voice cues are off. Turn them on to hear the test.</string>
+    <string name="voice_test_line">VISION VX voice test.</string>
+    <string name="voice_notif_note">VISION VX shows one status notification while the overlay runs. Android requires it, so you can only hide it from system notification settings.</string>
+    <string name="voice_notif_settings">Open system notification settings</string>
+    <string name="voice_sound_note">Notification sounds follow your phone\'s channel settings. VISION VX does not add custom sound files.</string>
+    <string name="settings_language_hint">Arabic uses a right-to-left layout.</string>
+    <string name="settings_features">Features and controls</string>
+    <string name="settings_crosshair">Crosshair customization</string>
+    <string name="settings_sound">Sound assistant settings</string>
+    <string name="settings_backup_title">Backup and restore</string>
+    <string name="settings_export_hint">Copy this backup somewhere safe. It holds only VISION VX preferences and sensitivity profiles.</string>
+    <string name="settings_reset_title">Reset</string>
+    <string name="settings_about">About</string>
+    <string name="settings_disclaimer">VISION VX is an independent companion app. It is not made by, or affiliated with, PUBG Corporation, and it does not change the game.</string>
+    <string name="settings_version">Version %1$s</string>
+</resources>
