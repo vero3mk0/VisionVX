@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_title">Play session</string>
+    <string name="session_start">Start session</string>
+    <string name="session_stop">End session</string>
+    <string name="session_running">Session running</string>
+    <string name="session_idle">No session running</string>
+    <string name="session_elapsed">Time played: %1$s</string>
+    <string name="session_peak">Highest temperature: %1$s</string>
+    <string name="session_break_label">Break reminder every</string>
+    <string name="session_minutes">%1$d min</string>
+    <string name="session_break_due">Time for a short break. Pause for about 5 minutes.</string>
+    <string name="session_heat_alert">Temperature is high. Pause now and let the phone cool down.</string>
+    <string name="session_report_title">Last session</string>
+    <string name="session_report">You played %1$s. Highest temperature %2$s. Battery used %3$s.</string>
+    <string name="session_history_title">Recent sessions</string>
+    <string name="session_history_empty">No sessions yet.</string>
+    <string name="session_item_detail">Peak %1$s · battery %2$s to %3$s</string>
+    <string name="session_stats">Longest: %1$s · average peak: %2$s</string>
+    <string name="tips_title">Tips for playing</string>
+    <string name="tips_intro">Short, general guidance. Results depend on your phone and your style.</string>
+    <string name="tip_sens_t">Change one value at a time</string>
+    <string name="tip_sens_b">Adjust a single slot, then play a full match before you judge it.</string>
+    <string name="tip_graphics_t">Pick the preset that fits your phone</string>
+    <string name="tip_graphics_b">The highest setting is not always best. Smooth frames matter more than fine detail.</string>
+    <string name="tip_battery_t">Start with a charged phone</string>
+    <string name="tip_battery_b">Low battery can slow some phones down. Plug in before a long session.</string>
+    <string name="tip_heat_t">Take short breaks</string>
+    <string name="tip_heat_b">A few minutes away from the game every hour helps keep the temperature down.</string>
+    <string name="tip_warmup_t">Clear the background before you play</string>
+    <string name="tip_warmup_b">Close apps you do not need. Restart the phone now and then before long sessions.</string>
+    <string name="tip_overlay_t">Keep the overlay light</string>
+    <string name="tip_overlay_b">A small button at medium opacity is the easiest to ignore while you play.</string>
+    <string name="home_quick_session">Session</string>
+    <string name="home_quick_tips">Tips</string>
+    <string name="home_tile_tips">Tips for playing</string>
+    <string name="home_tile_tips_sub">Short guidance before you play</string>
+    <string name="widget_label">VISION VX</string>
+    <string name="widget_desc">Quick shortcuts</string>
+    <string name="widget_btn_sens">Sensitivity</string>
+    <string name="widget_btn_perf">Performance</string>
+    <string name="widget_btn_overlay">Overlay</string>
+</resources>

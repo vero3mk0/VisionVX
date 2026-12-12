@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_title">جلسة اللعب</string>
+    <string name="session_start">ابدأ الجلسة</string>
+    <string name="session_stop">خلّص الجلسة</string>
+    <string name="session_running">الجلسة شغالة</string>
+    <string name="session_idle">مفيش جلسة شغالة</string>
+    <string name="session_elapsed">وقت اللعب: %1$s</string>
+    <string name="session_peak">أعلى حرارة: %1$s</string>
+    <string name="session_break_label">تذكير بالاستراحة كل</string>
+    <string name="session_minutes">%1$d دقيقة</string>
+    <string name="session_break_due">وقت استراحة قصيرة. وقّف حوالي 5 دقايق.</string>
+    <string name="session_heat_alert">الحرارة عالية. وقّف دلوقتي وخلّي الموبايل يبرد.</string>
+    <string name="session_report_title">آخر جلسة</string>
+    <string name="session_report">لعبت %1$s. أعلى حرارة %2$s. البطارية اللي اتصرفت %3$s.</string>
+    <string name="session_history_title">آخر الجلسات</string>
+    <string name="session_history_empty">لسه مفيش جلسات.</string>
+    <string name="session_item_detail">أعلى حرارة %1$s · بطارية من %2$s ل %3$s</string>
+    <string name="session_stats">أطول جلسة: %1$s · متوسط أعلى حرارة: %2$s</string>
+    <string name="tips_title">نصايح للعب</string>
+    <string name="tips_intro">نصايح عامة وقصيرة. النتيجة بتختلف حسب موبايلك وأسلوب لعبك.</string>
+    <string name="tip_sens_t">غيّر قيمة واحدة في كل مرة</string>
+    <string name="tip_sens_b">عدّل خانة واحدة، وبعدين العب ماتش كامل قبل ما تحكم عليها.</string>
+    <string name="tip_graphics_t">اختار الإعداد اللي يناسب موبايلك</string>
+    <string name="tip_graphics_b">أعلى إعداد مش دايماً الأحسن. السلاسة أهم من التفاصيل الدقيقة.</string>
+    <string name="tip_battery_t">ابدأ والموبايل مشحون</string>
+    <string name="tip_battery_b">البطارية القليلة ممكن تبطّئ بعض الموبايلات. وصّل الشحن قبل الجلسة الطويلة.</string>
+    <string name="tip_heat_t">خد استراحات قصيرة</string>
+    <string name="tip_heat_b">كل ساعة تقريباً، دقايق بعيد عن اللعب بتقلل الحرارة.</string>
+    <string name="tip_warmup_t">نضّف الخلفية قبل ما تلعب</string>
+    <string name="tip_warmup_b">اقفل التطبيقات اللي مش محتاجها، وعيد تشغيل الموبايل من وقت للتاني.</string>
+    <string name="tip_overlay_t">خلّي الأوفرلاي خفيف</string>
+    <string name="tip_overlay_b">زرار صغير بشفافية متوسطة أسهل تتجاهله وانت بتلعب.</string>
+    <string name="home_quick_session">الجلسة</string>
+    <string name="home_quick_tips">النصايح</string>
+    <string name="home_tile_tips">نصايح للعب</string>
+    <string name="home_tile_tips_sub">نصايح قصيرة قبل ما تلعب</string>
+    <string name="widget_label">VISION VX</string>
+    <string name="widget_desc">اختصارات سريعة</string>
+    <string name="widget_btn_sens">الحساسية</string>
+    <string name="widget_btn_perf">الأداء</string>
+    <string name="widget_btn_overlay">الأوفرلاي</string>
+</resources>

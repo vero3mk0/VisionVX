@@ -44,6 +44,7 @@ import com.visionvx.app.ui.screens.PerformanceScreen
 import com.visionvx.app.ui.screens.SensitivityScreen
 import com.visionvx.app.ui.screens.SettingsScreen
 import com.visionvx.app.ui.screens.SoundRadarScreen
+import com.visionvx.app.ui.screens.TipsScreen
 import com.visionvx.app.ui.screens.VoiceScreen
 import com.visionvx.app.ui.theme.Neon
 import com.visionvx.app.ui.theme.VxBlack
@@ -79,7 +80,7 @@ fun AppRoot(store: VxStore, route: String?, onRouteHandled: () -> Unit) {
     val current = entry?.destination?.route
     val onTab = current in TAB_ROUTES
 
-    // Deep link from the floating overlay (e.g. open Sensitivity).
+    // Deep link from the floating overlay or the home widget (e.g. open Sensitivity).
     LaunchedEffect(route) {
         if (route != null) {
             navController.navigate(route) { launchSingleTop = true }
@@ -121,6 +122,7 @@ fun AppRoot(store: VxStore, route: String?, onRouteHandled: () -> Unit) {
                 composable(Routes.CROSSHAIR) { CrosshairScreen(store = store, onBack = back) }
                 composable(Routes.SOUND) { SoundRadarScreen(store = store, onBack = back) }
                 composable(Routes.VOICE) { VoiceScreen(store = store, onBack = back) }
+                composable(Routes.TIPS) { TipsScreen(onBack = back) }
             }
         }
     }

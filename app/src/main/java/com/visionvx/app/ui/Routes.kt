@@ -12,4 +12,5 @@ object Routes {
     const val SOUND = "sound"
     const val VOICE = "voice"
     const val SETTINGS = "settings"
+    const val TIPS = "tips"
 }
