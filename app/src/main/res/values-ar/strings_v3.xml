@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_channel_name">جلسة اللعب</string>
+    <string name="session_alerts_channel">تنبيهات الجلسة</string>
+    <string name="session_notif_text">العداد شغال. دوس عشان تفتح التطبيق.</string>
+    <string name="session_alert_heat">تنبيه حرارة</string>
+    <string name="session_alert_break">وقت الاستراحة</string>
+</resources>

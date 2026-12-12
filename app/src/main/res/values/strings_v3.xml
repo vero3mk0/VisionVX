@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_channel_name">Play session</string>
+    <string name="session_alerts_channel">Session alerts</string>
+    <string name="session_notif_text">Timer running. Tap to open VISION VX.</string>
+    <string name="session_alert_heat">Heat alert</string>
+    <string name="session_alert_break">Break time</string>
+</resources>
