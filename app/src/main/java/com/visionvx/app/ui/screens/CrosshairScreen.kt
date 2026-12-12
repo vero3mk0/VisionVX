@@ -81,17 +81,15 @@ fun CrosshairScreen(store: VxStore, onBack: (() -> Unit)?) {
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color.Black),
             ) {
-                drawIntoCanvas { canvas ->
-                    CrosshairRenderer.draw(
-                        kind = style,
-                        canvas = canvas.nativeCanvas,
-                        centerX = size.width / 2f,
-                        centerY = size.height / 2f,
-                        sizePx = store.crosshairSizeDp.dp.toPx(),
-                        argb = store.crosshairColor,
-                        alphaFraction = store.crosshairAlpha,
-                    )
-                }
+                CrosshairRenderer.draw(
+                    kind = style,
+                    canvas = drawContext.canvas.nativeCanvas,
+                    centerX = size.width / 2f,
+                    centerY = size.height / 2f,
+                    sizePx = store.crosshairSizeDp.dp.toPx(),
+                    argb = store.crosshairColor,
+                    alphaFraction = store.crosshairAlpha,
+                )
             }
         }
 
