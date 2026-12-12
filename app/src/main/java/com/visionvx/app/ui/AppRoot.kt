@@ -1,6 +1,9 @@
 package com.visionvx.app.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoGraph
@@ -19,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -61,6 +65,7 @@ private val TAB_ROUTES = TABS.map { it.route }
 /**
  * Root of the app. Shows onboarding first, then the navigation graph. The five main
  * tabs use the bottom bar; the other screens open from feature cards with a back arrow.
+ * A faint matrix background sits behind every main screen.
  */
 @Composable
 fun AppRoot(store: VxStore, route: String?, onRouteHandled: () -> Unit) {
@@ -84,36 +89,39 @@ fun AppRoot(store: VxStore, route: String?, onRouteHandled: () -> Unit) {
 
     val back: () -> Unit = { navController.popBackStack() }
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = { if (onTab) TabBar(navController, current) },
-    ) { padding ->
-        NavHost(
-            navController = navController,
-            startDestination = Routes.HOME,
-            modifier = Modifier.padding(padding),
-        ) {
-            composable(Routes.HOME) {
-                HomeScreen(store = store, onOpen = { navController.navigate(it) })
+    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        MatrixRain()
+        Scaffold(
+            containerColor = Color.Transparent,
+            bottomBar = { if (onTab) TabBar(navController, current) },
+        ) { padding ->
+            NavHost(
+                navController = navController,
+                startDestination = Routes.HOME,
+                modifier = Modifier.padding(padding),
+            ) {
+                composable(Routes.HOME) {
+                    HomeScreen(store = store, onOpen = { navController.navigate(it) })
+                }
+                composable(Routes.SENSITIVITY) {
+                    SensitivityScreen(store = store)
+                }
+                composable(Routes.GRAPHICS) {
+                    GraphicsScreen(onOpen = { navController.navigate(it) })
+                }
+                composable(Routes.PERFORMANCE) {
+                    PerformanceScreen()
+                }
+                composable(Routes.SETTINGS) {
+                    SettingsScreen(store = store, onOpen = { navController.navigate(it) })
+                }
+                composable(Routes.DEVICE) { DeviceScreen(onBack = back) }
+                composable(Routes.IPAD) { IpadScreen(onBack = back) }
+                composable(Routes.OVERLAY) { OverlayScreen(store = store, onBack = back) }
+                composable(Routes.CROSSHAIR) { CrosshairScreen(store = store, onBack = back) }
+                composable(Routes.SOUND) { SoundRadarScreen(store = store, onBack = back) }
+                composable(Routes.VOICE) { VoiceScreen(store = store, onBack = back) }
             }
-            composable(Routes.SENSITIVITY) {
-                SensitivityScreen(store = store)
-            }
-            composable(Routes.GRAPHICS) {
-                GraphicsScreen(onOpen = { navController.navigate(it) })
-            }
-            composable(Routes.PERFORMANCE) {
-                PerformanceScreen()
-            }
-            composable(Routes.SETTINGS) {
-                SettingsScreen(store = store, onOpen = { navController.navigate(it) })
-            }
-            composable(Routes.DEVICE) { DeviceScreen(onBack = back) }
-            composable(Routes.IPAD) { IpadScreen(onBack = back) }
-            composable(Routes.OVERLAY) { OverlayScreen(store = store, onBack = back) }
-            composable(Routes.CROSSHAIR) { CrosshairScreen(store = store, onBack = back) }
-            composable(Routes.SOUND) { SoundRadarScreen(store = store, onBack = back) }
-            composable(Routes.VOICE) { VoiceScreen(store = store, onBack = back) }
         }
     }
 }

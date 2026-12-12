@@ -35,8 +35,8 @@ import com.visionvx.app.ui.theme.VxMuted
 import kotlinx.coroutines.delay
 
 /**
- * Live memory, battery and temperature readings, plus safe guidance. The one-tap guide
- * only opens an Android settings page after the user confirms. It never stops apps or
+ * Game mode, live memory, battery and temperature readings, plus safe guidance. The one-tap
+ * guide only opens an Android settings page after the user confirms. It never stops apps or
  * changes system settings itself.
  */
 @Composable
@@ -55,7 +55,41 @@ fun PerformanceScreen() {
         }
     }
 
+    // Game-mode verdict uses only the battery level and temperature the system reports.
+    val level = battery.first
+    val temp = battery.second
+    val verdictRes = when {
+        temp != null && temp >= 42f -> R.string.gm_verdict_hot
+        level != null && level < 20 -> R.string.gm_verdict_low
+        else -> R.string.gm_verdict_ready
+    }
+
     ScreenFrame(title = stringResource(R.string.perf_title)) {
+        SectionTitle(stringResource(R.string.gm_title))
+        GlowCard {
+            Text(
+                stringResource(R.string.gm_status),
+                style = MaterialTheme.typography.labelLarge,
+                color = Neon,
+            )
+            Text(
+                stringResource(verdictRes),
+                style = MaterialTheme.typography.titleMedium,
+                color = Color.White,
+            )
+        }
+        GlowCard {
+            Text(
+                stringResource(R.string.gm_checklist_title),
+                style = MaterialTheme.typography.labelLarge,
+                color = Neon,
+            )
+            Text(stringResource(R.string.gm_check_1), color = Color.White)
+            Text(stringResource(R.string.gm_check_2), color = Color.White)
+            Text(stringResource(R.string.gm_check_3), color = Color.White)
+            Text(stringResource(R.string.gm_check_4), color = Color.White)
+        }
+
         GlowCard {
             Text(
                 stringResource(R.string.perf_ram),
@@ -87,11 +121,11 @@ fun PerformanceScreen() {
         GlowCard {
             InfoRow(
                 stringResource(R.string.perf_battery),
-                battery.first?.let { "$it%" } ?: unavailable,
+                level?.let { "$it%" } ?: unavailable,
             )
             InfoRow(
                 stringResource(R.string.perf_temp),
-                battery.second?.let { "%.1f °C".format(it) } ?: unavailable,
+                temp?.let { "%.1f °C".format(it) } ?: unavailable,
             )
         }
 

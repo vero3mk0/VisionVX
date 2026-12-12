@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gm_title">وضع الألعاب</string>
+    <string name="gm_status">حالة الجهاز</string>
+    <string name="gm_verdict_hot">الجهاز سخن. استنى شوية قبل ما تلعب.</string>
+    <string name="gm_verdict_low">البطارية قليلة. وصّل الشحن قبل جلسة طويلة.</string>
+    <string name="gm_verdict_ready">الجهاز جاهز للعب.</string>
+    <string name="gm_checklist_title">قبل ما تلعب</string>
+    <string name="gm_check_1">اقفل التطبيقات اللي مش محتاجها من قايمة التطبيقات الأخيرة.</string>
+    <string name="gm_check_2">طفّي وضع توفير الطاقة عشان الجهاز يقدر يشتغل بأداءه الكامل.</string>
+    <string name="gm_check_3">خلّي السطوع مريح، لأن السطوع العالي بيزود الحرارة.</string>
+    <string name="gm_check_4">لو الحرارة طلعت، وقّف دقايق قبل ما تكمل.</string>
+</resources>

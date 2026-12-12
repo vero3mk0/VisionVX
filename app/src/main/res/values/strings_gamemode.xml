@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gm_title">Game mode</string>
+    <string name="gm_status">Device status</string>
+    <string name="gm_verdict_hot">The device is hot. Wait a few minutes before you play.</string>
+    <string name="gm_verdict_low">Battery is low. Plug in before a long session.</string>
+    <string name="gm_verdict_ready">Ready to play.</string>
+    <string name="gm_checklist_title">Before you play</string>
+    <string name="gm_check_1">Close apps you do not need from the recent apps list.</string>
+    <string name="gm_check_2">Turn off battery saver so the phone can use full performance.</string>
+    <string name="gm_check_3">Keep brightness comfortable. High brightness adds heat.</string>
+    <string name="gm_check_4">If the temperature rises, pause for a few minutes.</string>
+</resources>
