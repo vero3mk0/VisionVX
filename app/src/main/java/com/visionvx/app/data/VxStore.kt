@@ -1,185 +1,189 @@
 package com.visionvx.app.data
 
 import android.content.Context
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import org.json.JSONObject
 
 /**
  * One place for every VISION VX preference. Values persist to SharedPreferences
  * and are mirrored in Compose state so screens update as soon as a setting changes.
+ *
+ * Each setting has a private state holder, a read-only getter, and a setX function.
+ * The state holders are private so their generated JVM setters never clash with setX.
  */
 class VxStore(context: Context) {
 
     private val prefs = context.applicationContext
         .getSharedPreferences("visionvx_prefs", Context.MODE_PRIVATE)
 
-    var onboardingDone by mutableStateOf(prefs.getBoolean("onboarding_done", false))
-        private set
+    // ---- Onboarding -----------------------------------------------------
+    private val onboardingState: MutableState<Boolean> =
+        mutableStateOf(prefs.getBoolean("onboarding_done", false))
+    val onboardingDone: Boolean get() = onboardingState.value
 
     fun completeOnboarding() {
-        onboardingDone = true
+        onboardingState.value = true
         prefs.edit().putBoolean("onboarding_done", true).apply()
     }
 
     // ---- Theme -----------------------------------------------------------
-    var charcoalTheme by mutableStateOf(prefs.getBoolean("theme_charcoal", false))
-        private set
+    private val charcoalState = mutableStateOf(prefs.getBoolean("theme_charcoal", false))
+    val charcoalTheme: Boolean get() = charcoalState.value
 
     fun setCharcoalTheme(value: Boolean) {
-        charcoalTheme = value
+        charcoalState.value = value
         prefs.edit().putBoolean("theme_charcoal", value).apply()
     }
 
     // ---- Floating overlay ------------------------------------------------
-    var overlayEnabled by mutableStateOf(prefs.getBoolean("overlay_enabled", false))
-        private set
+    private val overlayEnabledState = mutableStateOf(prefs.getBoolean("overlay_enabled", false))
+    val overlayEnabled: Boolean get() = overlayEnabledState.value
 
     fun setOverlayEnabled(value: Boolean) {
-        overlayEnabled = value
+        overlayEnabledState.value = value
         prefs.edit().putBoolean("overlay_enabled", value).apply()
     }
 
-    var overlayButtonDp by mutableStateOf(prefs.getInt("overlay_size", 44))
-        private set
+    private val overlayButtonDpState = mutableStateOf(prefs.getInt("overlay_size", 44))
+    val overlayButtonDp: Int get() = overlayButtonDpState.value
 
     fun setOverlayButtonDp(value: Int) {
-        overlayButtonDp = value
+        overlayButtonDpState.value = value
         prefs.edit().putInt("overlay_size", value).apply()
     }
 
-    var overlayAlpha by mutableStateOf(prefs.getFloat("overlay_alpha", 0.9f))
-        private set
+    private val overlayAlphaState = mutableStateOf(prefs.getFloat("overlay_alpha", 0.9f))
+    val overlayAlpha: Float get() = overlayAlphaState.value
 
     fun setOverlayAlpha(value: Float) {
-        overlayAlpha = value
+        overlayAlphaState.value = value
         prefs.edit().putFloat("overlay_alpha", value).apply()
     }
 
-    var overlayOnLeft by mutableStateOf(prefs.getBoolean("overlay_left", false))
-        private set
+    private val overlayOnLeftState = mutableStateOf(prefs.getBoolean("overlay_left", false))
+    val overlayOnLeft: Boolean get() = overlayOnLeftState.value
 
     fun setOverlayOnLeft(value: Boolean) {
-        overlayOnLeft = value
+        overlayOnLeftState.value = value
         prefs.edit().putBoolean("overlay_left", value).apply()
     }
 
-    var overlayYFraction by mutableStateOf(prefs.getFloat("overlay_y", 0.35f))
-        private set
+    private val overlayYState = mutableStateOf(prefs.getFloat("overlay_y", 0.35f))
+    val overlayYFraction: Float get() = overlayYState.value
 
     fun setOverlayYFraction(value: Float) {
-        overlayYFraction = value
+        overlayYState.value = value
         prefs.edit().putFloat("overlay_y", value).apply()
     }
 
     // ---- Crosshair -------------------------------------------------------
-    var crosshairStyle by mutableStateOf(prefs.getString("xh_style", "dot") ?: "dot")
-        private set
+    private val xhStyleState = mutableStateOf(prefs.getString("xh_style", "dot") ?: "dot")
+    val crosshairStyle: String get() = xhStyleState.value
 
     fun setCrosshairStyle(value: String) {
-        crosshairStyle = value
+        xhStyleState.value = value
         prefs.edit().putString("xh_style", value).apply()
     }
 
-    var crosshairColor by mutableStateOf(prefs.getInt("xh_color", 0xFF39FF14.toInt()))
-        private set
+    private val xhColorState = mutableStateOf(prefs.getInt("xh_color", 0xFF39FF14.toInt()))
+    val crosshairColor: Int get() = xhColorState.value
 
     fun setCrosshairColor(value: Int) {
-        crosshairColor = value
+        xhColorState.value = value
         prefs.edit().putInt("xh_color", value).apply()
     }
 
-    var crosshairSizeDp by mutableStateOf(prefs.getInt("xh_size", 24))
-        private set
+    private val xhSizeState = mutableStateOf(prefs.getInt("xh_size", 24))
+    val crosshairSizeDp: Int get() = xhSizeState.value
 
     fun setCrosshairSizeDp(value: Int) {
-        crosshairSizeDp = value
+        xhSizeState.value = value
         prefs.edit().putInt("xh_size", value).apply()
     }
 
-    var crosshairAlpha by mutableStateOf(prefs.getFloat("xh_alpha", 0.9f))
-        private set
+    private val xhAlphaState = mutableStateOf(prefs.getFloat("xh_alpha", 0.9f))
+    val crosshairAlpha: Float get() = xhAlphaState.value
 
     fun setCrosshairAlpha(value: Float) {
-        crosshairAlpha = value
+        xhAlphaState.value = value
         prefs.edit().putFloat("xh_alpha", value).apply()
     }
 
-    var crosshairOverlay by mutableStateOf(prefs.getBoolean("xh_overlay", false))
-        private set
+    private val xhOverlayState = mutableStateOf(prefs.getBoolean("xh_overlay", false))
+    val crosshairOverlay: Boolean get() = xhOverlayState.value
 
     fun setCrosshairOverlay(value: Boolean) {
-        crosshairOverlay = value
+        xhOverlayState.value = value
         prefs.edit().putBoolean("xh_overlay", value).apply()
     }
 
     // ---- Sound radar (training mode only) --------------------------------
-    var soundSilent by mutableStateOf(prefs.getBoolean("snd_silent", false))
-        private set
+    private val sndSilentState = mutableStateOf(prefs.getBoolean("snd_silent", false))
+    val soundSilent: Boolean get() = sndSilentState.value
 
     fun setSoundSilent(value: Boolean) {
-        soundSilent = value
+        sndSilentState.value = value
         prefs.edit().putBoolean("snd_silent", value).apply()
     }
 
-    var soundVolume by mutableStateOf(prefs.getFloat("snd_volume", 0.6f))
-        private set
+    private val sndVolumeState = mutableStateOf(prefs.getFloat("snd_volume", 0.6f))
+    val soundVolume: Float get() = sndVolumeState.value
 
     fun setSoundVolume(value: Float) {
-        soundVolume = value
+        sndVolumeState.value = value
         prefs.edit().putFloat("snd_volume", value).apply()
     }
 
-    var soundVoiceCues by mutableStateOf(prefs.getBoolean("snd_voice", true))
-        private set
+    private val sndVoiceState = mutableStateOf(prefs.getBoolean("snd_voice", true))
+    val soundVoiceCues: Boolean get() = sndVoiceState.value
 
     fun setSoundVoiceCues(value: Boolean) {
-        soundVoiceCues = value
+        sndVoiceState.value = value
         prefs.edit().putBoolean("snd_voice", value).apply()
     }
 
-    var soundSharpTone by mutableStateOf(prefs.getBoolean("snd_sharp", false))
-        private set
+    private val sndSharpState = mutableStateOf(prefs.getBoolean("snd_sharp", false))
+    val soundSharpTone: Boolean get() = sndSharpState.value
 
     fun setSoundSharpTone(value: Boolean) {
-        soundSharpTone = value
+        sndSharpState.value = value
         prefs.edit().putBoolean("snd_sharp", value).apply()
     }
 
     // ---- Voice and notifications -----------------------------------------
-    var dndGaming by mutableStateOf(prefs.getBoolean("dnd_gaming", false))
-        private set
+    private val dndState = mutableStateOf(prefs.getBoolean("dnd_gaming", false))
+    val dndGaming: Boolean get() = dndState.value
 
     fun setDndGaming(value: Boolean) {
-        dndGaming = value
+        dndState.value = value
         prefs.edit().putBoolean("dnd_gaming", value).apply()
     }
 
-    var voiceLanguage by mutableStateOf(prefs.getString("voice_lang", "en") ?: "en")
-        private set
+    private val voiceLangState = mutableStateOf(prefs.getString("voice_lang", "en") ?: "en")
+    val voiceLanguage: String get() = voiceLangState.value
 
     fun setVoiceLanguage(value: String) {
-        voiceLanguage = value
+        voiceLangState.value = value
         prefs.edit().putString("voice_lang", value).apply()
     }
 
     // ---- Sensitivity profiles --------------------------------------------
-    var profiles by mutableStateOf(
+    private val profilesState = mutableStateOf(
         SensitivityProfile.listFromJson(prefs.getString("sens_profiles", "[]") ?: "[]")
     )
-        private set
+    val profiles: List<SensitivityProfile> get() = profilesState.value
 
     fun upsertProfile(profile: SensitivityProfile) {
         val updated = profiles.toMutableList()
         val index = updated.indexOfFirst { it.id == profile.id }
         if (index >= 0) updated[index] = profile else updated.add(profile)
-        profiles = updated
+        profilesState.value = updated
         persistProfiles()
     }
 
     fun deleteProfile(id: String) {
-        profiles = profiles.filterNot { it.id == id }
+        profilesState.value = profiles.filterNot { it.id == id }
         persistProfiles()
     }
 
