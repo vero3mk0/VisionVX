@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.visionvx.app.R
+import com.visionvx.app.data.GameWatch
 import com.visionvx.app.data.VxStore
 import com.visionvx.app.overlay.OverlayService
 import com.visionvx.app.ui.GhostButton
@@ -34,9 +35,13 @@ import com.visionvx.app.ui.theme.Neon
 import com.visionvx.app.ui.theme.VxMuted
 import kotlin.math.roundToInt
 
-/** Starts, refreshes, or stops the overlay service to match the saved preferences. */
+/**
+ * Starts, refreshes, or stops the overlay service to match the saved preferences.
+ * The service also runs when auto-open for a game is on, so it can watch for that game.
+ */
 internal fun applyOverlayState(context: Context, store: VxStore) {
-    if (store.overlayEnabled || store.crosshairOverlay) {
+    val gameWatch = GameWatch.autoStart(context) && GameWatch.hasUsageAccess(context)
+    if (store.overlayEnabled || store.crosshairOverlay || gameWatch) {
         OverlayService.start(context)
     } else {
         OverlayService.stop(context)
@@ -51,6 +56,12 @@ private fun openOverlayPermission(context: Context) {
     runCatching { context.startActivity(intent) }
 }
 
+private fun openUsageAccess(context: Context) {
+    val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+}
+
 /**
  * Optional floating button and side panel. The permission is requested only here, and
  * only when the user turns the overlay on.
@@ -60,8 +71,12 @@ fun OverlayScreen(store: VxStore, onBack: (() -> Unit)?) {
     val context = LocalContext.current
     var granted by remember { mutableStateOf(OverlayService.canDraw(context)) }
     OnResume { granted = OverlayService.canDraw(context) }
+    var usageGranted by remember { mutableStateOf(GameWatch.hasUsageAccess(context)) }
+    OnResume { usageGranted = GameWatch.hasUsageAccess(context) }
+    var autoGame by remember { mutableStateOf(GameWatch.autoStart(context)) }
     var message by remember { mutableStateOf<String?>(null) }
     val blocked = stringResource(R.string.overlay_blocked)
+    val usageNeeded = stringResource(R.string.game_usage_needed)
     val side = if (store.overlayOnLeft) stringResource(R.string.overlay_side_left)
     else stringResource(R.string.overlay_side_right)
 
@@ -152,6 +167,36 @@ fun OverlayScreen(store: VxStore, onBack: (() -> Unit)?) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = VxMuted,
             )
+        }
+
+        SectionTitle(stringResource(R.string.game_title))
+        GlowCard {
+            Text(
+                stringResource(R.string.game_pubg_global),
+                style = MaterialTheme.typography.titleMedium,
+                color = Neon,
+            )
+            Text(
+                stringResource(if (usageGranted) R.string.game_usage_granted else R.string.game_usage_missing),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (usageGranted) Neon else VxMuted,
+            )
+            if (!usageGranted) {
+                GhostButton(stringResource(R.string.game_usage_grant)) {
+                    openUsageAccess(context)
+                }
+            }
+            SwitchRow(stringResource(R.string.game_auto_switch), autoGame) { on ->
+                if (on && !usageGranted) {
+                    message = usageNeeded
+                } else {
+                    message = null
+                    autoGame = on
+                    GameWatch.setAutoStart(context, on)
+                    applyOverlayState(context, store)
+                }
+            }
+            NoteBox(stringResource(R.string.game_usage_note))
         }
 
         message?.let { NoteBox(it, highlight = true) }

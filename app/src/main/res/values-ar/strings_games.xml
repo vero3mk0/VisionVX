@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_title">الألعاب</string>
+    <string name="game_pubg_global">ببجي موبايل (العالمية)</string>
+    <string name="game_auto_switch">افتح الأوفرلاي تلقائياً لما اللعبة دي تكون قدامي</string>
+    <string name="game_usage_granted">صلاحية الاستخدام: مسموحة</string>
+    <string name="game_usage_missing">صلاحية الاستخدام: مش مسموحة لسان</string>
+    <string name="game_usage_grant">السماح بصلاحية الاستخدام</string>
+    <string name="game_usage_needed">الفتح التلقائي محتاج صلاحية الاستخدام. اسمحلها الأول، وبعدين فعّل الخيار ده.</string>
+    <string name="game_usage_note">VISION VX بيشوف بس أي تطبيق شغال قدام، ومش بيقرأ اللي بيحصل جوه اللعبة أبداً.</string>
+</resources>

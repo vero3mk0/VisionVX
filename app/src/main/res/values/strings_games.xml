@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_title">Games</string>
+    <string name="game_pubg_global">PUBG Mobile (Global)</string>
+    <string name="game_auto_switch">Open the overlay automatically when this game is in front</string>
+    <string name="game_usage_granted">Usage access: allowed</string>
+    <string name="game_usage_missing">Usage access: not allowed yet</string>
+    <string name="game_usage_grant">Allow usage access</string>
+    <string name="game_usage_needed">Auto-open needs usage access. Allow it first, then turn this on.</string>
+    <string name="game_usage_note">VISION VX only checks which app is in front. It never reads anything inside the game.</string>
+</resources>
